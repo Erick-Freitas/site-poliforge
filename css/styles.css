@@ -11,6 +11,7 @@
     --cor-borda: #dddddd;
     --sombra: 0 2px 10px rgba(0,0,0,0.1);
     --transicao: all 0.3s ease;
+    --cor-destaque: #f8a836;
 }
 
 /* ===================== RESET BÁSICO ===================== */
@@ -128,7 +129,7 @@ img {
 }
 
 .logo span {
-    color: var(--cor-secundaria);
+    color: var(--cor-destaque);
 }
 
 .nav-menu {

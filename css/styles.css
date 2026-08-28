@@ -1,0 +1,431 @@
+/* ===================== VARIÁVEIS DE CORES (neutras) =====================
+   Você pode alterar os valores aqui para aplicar a identidade visual da empresa.
+*/
+:root {
+    --cor-primaria: #333333;      /* Cinza escuro (quase preto) */
+    --cor-secundaria: #555555;    /* Cinza médio */
+    --cor-fundo: #f4f4f4;         /* Cinza claro para fundos */
+    --cor-branca: #ffffff;
+    --cor-texto: #222222;
+    --cor-texto-claro: #666666;
+    --cor-borda: #dddddd;
+    --sombra: 0 2px 10px rgba(0,0,0,0.1);
+    --transicao: all 0.3s ease;
+}
+
+/* ===================== RESET BÁSICO ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--cor-texto);
+    background-color: var(--cor-branca);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--cor-primaria);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--cor-secundaria);
+    margin: 15px auto 0;
+}
+
+/* ===================== BOTÕES ===================== */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--cor-primaria);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transicao);
+    cursor: pointer;
+    margin: 5px;
+}
+
+.btn-primary {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--cor-primaria);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--cor-primaria);
+}
+
+.btn-secondary:hover {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+}
+
+/* ===================== HEADER / NAV ===================== */
+#header {
+    background-color: var(--cor-branca);
+    box-shadow: var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--cor-primaria);
+}
+
+.logo span {
+    color: var(--cor-secundaria);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: var(--transicao);
+    padding: 5px 0;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--cor-primaria);
+    transition: var(--transicao);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--cor-primaria);
+    transition: var(--transicao);
+}
+
+/* ===================== HERO ===================== */
+.hero {
+    background-color: var(--cor-fundo);
+    padding: 150px 0;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--cor-primaria);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--cor-texto-claro);
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+/* ===================== SOBRE ===================== */
+.sobre-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.sobre-texto {
+    flex: 1;
+    font-size: 1.1rem;
+}
+
+.sobre-texto p {
+    margin-bottom: 20px;
+}
+
+.sobre-imagem {
+    flex: 1;
+}
+
+.placeholder-img {
+    background-color: var(--cor-fundo);
+    border: 2px dashed var(--cor-borda);
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cor-texto-claro);
+}
+
+/* ===================== SERVIÇOS ===================== */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.servico-card {
+    background-color: var(--cor-branca);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    transition: var(--transicao);
+    box-shadow: var(--sombra);
+}
+
+.servico-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.servico-card i {
+    color: var(--cor-secundaria);
+    margin-bottom: 20px;
+}
+
+.servico-card h3 {
+    margin-bottom: 15px;
+    color: var(--cor-primaria);
+}
+
+.servico-card p {
+    color: var(--cor-texto-claro);
+}
+
+/* ===================== PORTFÓLIO ===================== */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.projeto-card {
+    background-color: var(--cor-branca);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+}
+
+.projeto-card:hover {
+    transform: translateY(-10px);
+}
+
+.projeto-img {
+    height: 200px;
+    background-color: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.projeto-card h3 {
+    padding: 15px 20px 0;
+    color: var(--cor-primaria);
+}
+
+.projeto-card p {
+    padding: 10px 20px 20px;
+    color: var(--cor-texto-claro);
+}
+
+/* ===================== CONTATO ===================== */
+.contato-content {
+    display: flex;
+    gap: 50px;
+}
+
+.contato-form {
+    flex: 2;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transicao);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.form-status {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.form-status.success {
+    color: green;
+}
+
+.form-status.error {
+    color: red;
+}
+
+.contato-info {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    border-radius: 8px;
+}
+
+.contato-info p {
+    margin-bottom: 15px;
+    color: var(--cor-texto-claro);
+}
+
+.contato-info i {
+    margin-right: 10px;
+    color: var(--cor-secundaria);
+}
+
+.redes-sociais {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.redes-sociais a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+    transition: var(--transicao);
+}
+
+.redes-sociais a:hover {
+    background-color: var(--cor-secundaria);
+    transform: scale(1.1);
+}
+
+/* ===================== FOOTER ===================== */
+.footer {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* ===================== RESPONSIVIDADE ===================== */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--cor-branca);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: var(--sombra);
+        padding: 20px 0;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .sobre-content,
+    .contato-content {
+        flex-direction: column;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}

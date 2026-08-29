@@ -81,36 +81,60 @@ function prevSlide() {
     goToSlide(newIndex);
 }
 
-// Event listeners
-nextBtn.addEventListener('click', () => {
-    nextSlide();
-    resetAutoSlide();
-});
-
-prevBtn.addEventListener('click', () => {
-    prevSlide();
-    resetAutoSlide();
-});
-
-// Clique nos pontos
-dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-        goToSlide(parseInt(dot.dataset.slide));
+// Controles manuais
+if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+        nextSlide();
         resetAutoSlide();
     });
-});
+}
 
-// Autoplay (opcional, mas recomendado)
+if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+        prevSlide();
+        resetAutoSlide();
+    });
+}
+
+// Pontos indicadores
+if (dots.length > 0) {
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            goToSlide(parseInt(dot.dataset.slide));
+            resetAutoSlide();
+        });
+    });
+}
+
+// Função para iniciar o autoplay
 function startAutoSlide() {
-    autoSlideInterval = setInterval(nextSlide, 5000); // troca a cada 5s
+    if (autoSlideInterval) clearInterval(autoSlideInterval);
+    autoSlideInterval = setInterval(nextSlide, 5000); // 5 segundos
+    console.log('Autoplay iniciado');
 }
 
 function resetAutoSlide() {
-    clearInterval(autoSlideInterval);
     startAutoSlide();
 }
 
-// Inicia
-startAutoSlide();
+// Pausar quando o mouse estiver sobre o slider (opcional)
+const heroSlider = document.querySelector('.hero-slider');
+if (heroSlider) {
+    heroSlider.addEventListener('mouseenter', () => {
+        clearInterval(autoSlideInterval);
+        console.log('Autoplay pausado (mouse sobre slider)');
+    });
+    heroSlider.addEventListener('mouseleave', () => {
+        startAutoSlide();
+        console.log('Autoplay retomado');
+    });
+}
+
+// Iniciar automaticamente
+if (slides.length > 1) {
+    startAutoSlide();
+} else {
+    console.log('Apenas um slide, autoplay desativado');
+}
 // ===================== ANIMAÇÃO DE SCROLL (simples) =====================
 // Você pode adicionar futuramente efeitos de fade-in com Intersection Observer

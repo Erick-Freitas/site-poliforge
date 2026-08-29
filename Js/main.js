@@ -52,6 +52,65 @@ formContato.addEventListener('submit', (e) => {
         formStatus.textContent = '';
     }, 5000);
 });
+// ===================== SLIDER HERO =====================
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+let currentSlide = 0;
+let autoSlideInterval;
 
+// Função para ir para um slide específico
+function goToSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    slides[index].classList.add('active');
+    dots[index].classList.add('active');
+    currentSlide = index;
+}
+
+// Próximo slide
+function nextSlide() {
+    let newIndex = (currentSlide + 1) % slides.length;
+    goToSlide(newIndex);
+}
+
+// Slide anterior
+function prevSlide() {
+    let newIndex = (currentSlide - 1 + slides.length) % slides.length;
+    goToSlide(newIndex);
+}
+
+// Event listeners
+nextBtn.addEventListener('click', () => {
+    nextSlide();
+    resetAutoSlide();
+});
+
+prevBtn.addEventListener('click', () => {
+    prevSlide();
+    resetAutoSlide();
+});
+
+// Clique nos pontos
+dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+        goToSlide(parseInt(dot.dataset.slide));
+        resetAutoSlide();
+    });
+});
+
+// Autoplay (opcional, mas recomendado)
+function startAutoSlide() {
+    autoSlideInterval = setInterval(nextSlide, 5000); // troca a cada 5s
+}
+
+function resetAutoSlide() {
+    clearInterval(autoSlideInterval);
+    startAutoSlide();
+}
+
+// Inicia
+startAutoSlide();
 // ===================== ANIMAÇÃO DE SCROLL (simples) =====================
 // Você pode adicionar futuramente efeitos de fade-in com Intersection Observer

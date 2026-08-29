@@ -173,26 +173,129 @@ img {
     transition: var(--transicao);
 }
 
-/* ===================== HERO ===================== */
-.hero {
-    background-color: var(--cor-fundo);
-    padding: 150px 0;
+/* ===================== CARROSSEL HERO ===================== */
+.hero-slider {
+    position: relative;
+    height: 80vh; /* Ajuste conforme necessário */
+    min-height: 500px;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
-.hero-content h1 {
-    font-size: 3.5rem;
+.slide.active {
+    opacity: 1;
+}
+
+/* Escurece um pouco a imagem para melhorar contraste do texto */
+.slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 1;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.slide-content h2 {
+    font-size: 3rem;
+    color: #fff;
     margin-bottom: 20px;
-    color: var(--cor-primaria);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
 }
 
-.hero-content p {
+.slide-content p {
     font-size: 1.2rem;
-    color: var(--cor-texto-claro);
-    max-width: 700px;
-    margin: 0 auto 30px;
+    color: #f0f0f0;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
 }
 
+/* Botões do slider */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.3);
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 3;
+    transition: background 0.3s;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-btn:hover {
+    background: rgba(255,255,255,0.6);
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+/* Indicadores (pontos) */
+.slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.dot.active {
+    background: #f8a836; /* Use sua cor de destaque */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .slide-content h2 {
+        font-size: 2rem;
+    }
+    .slider-btn {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+}
 /* ===================== SOBRE ===================== */
 .sobre-content {
     display: flex;
